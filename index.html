@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Visita — Propuesta de Serie</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap');
+
+    :root {
+      --black: #080808;
+      --purple-dark: #1a0a2e;
+      --purple-mid: #2d1060;
+      --purple-accent: #7c3aed;
+      --purple-light: #a855f7;
+      --orange: #f97316;
+      --orange-light: #fb923c;
+      --white: #ffffff;
+      --gray: #9ca3af;
+      --gray-dark: #374151;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, #2d1060 0%, #080808 70%);
+      text-align: center;
+      padding: 60px 24px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%237c3aed' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.4;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(249, 115, 22, 0.15);
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      border-radius: 100px;
+      padding: 6px 18px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--orange-light);
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--orange);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    .hero-eyebrow {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--purple-light);
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(72px, 14vw, 160px);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -3px;
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .hero-title .accent { color: var(--orange); }
+
+    .hero-subtitle {
+      font-size: clamp(16px, 2.5vw, 22px);
+      font-weight: 300;
+      color: var(--gray);
+      max-width: 600px;
+      line-height: 1.6;
+      margin: 24px auto 48px;
+      position: relative;
+    }
+
+    .hero-subtitle strong { color: var(--white); font-weight: 600; }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--orange);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      padding: 16px 36px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .hero-cta:hover { background: var(--orange-light); transform: translateY(-2px); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--gray);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--purple-accent), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 100px 24px; position: relative; }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+    .container-narrow { max-width: 800px; margin: 0 auto; }
+
+    .section-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .section-title em { color: var(--purple-light); font-style: italic; }
+    .section-title .orange { color: var(--orange); }
+
+    .section-lead {
+      font-size: 18px;
+      color: var(--gray);
+      line-height: 1.7;
+      max-width: 680px;
+    }
+
+    .section-lead strong { color: var(--white); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--purple-accent), transparent);
+      opacity: 0.3;
+      margin: 0 auto;
+      max-width: 1100px;
+    }
+
+    /* ── BK SECTION ── */
+    .bk-section {
+      background: linear-gradient(180deg, var(--black) 0%, #0d0520 50%, var(--black) 100%);
+    }
+
+    .bk-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-top: 60px;
+    }
+
+    @media (max-width: 768px) { .bk-grid { grid-template-columns: 1fr; } }
+
+    .bk-stat-card {
+      background: rgba(124, 58, 237, 0.08);
+      border: 1px solid rgba(124, 58, 237, 0.2);
+      border-radius: 16px;
+      padding: 40px;
+    }
+
+    .bk-number {
+      font-size: clamp(60px, 10vw, 100px);
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--purple-light), var(--orange));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .bk-number-label {
+      font-size: 14px;
+      color: var(--gray);
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    .bk-stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .bk-mini-stat {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .bk-mini-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--orange);
+    }
+
+    .bk-mini-label {
+      font-size: 12px;
+      color: var(--gray);
+      margin-top: 4px;
+    }
+
+    /* ── PILLARS ── */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    @media (max-width: 900px) { .pillars-grid { grid-template-columns: 1fr; } }
+
+    .pillar-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 36px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+
+    .pillar-card:hover { border-color: rgba(124, 58, 237, 0.4); }
+
+    .pillar-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--purple-accent), var(--orange));
+    }
+
+    .pillar-num {
+      font-size: 48px;
+      font-weight: 900;
+      color: rgba(124, 58, 237, 0.2);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .pillar-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .pillar-text {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    .pillar-text strong { color: var(--white); }
+
+    /* ── FORMULA ── */
+    .formula-section {
+      background: radial-gradient(ellipse 60% 50% at 50% 100%, #1a0a2e 0%, var(--black) 70%);
+    }
+
+    .formula-block {
+      background: rgba(124, 58, 237, 0.06);
+      border: 1px solid rgba(124, 58, 237, 0.25);
+      border-radius: 20px;
+      padding: 48px;
+      margin-top: 48px;
+      font-family: 'Inter', monospace;
+    }
+
+    .formula-line {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .formula-line:last-child { border-bottom: none; }
+
+    .formula-key {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--orange);
+      min-width: 140px;
+    }
+
+    .formula-val {
+      font-size: 15px;
+      color: var(--white);
+      line-height: 1.5;
+    }
+
+    .formula-val em { color: var(--purple-light); font-style: normal; font-weight: 600; }
+
+    /* ── COMPARE ── */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 60px;
+    }
+
+    @media (max-width: 768px) { .compare-grid { grid-template-columns: 1fr; } }
+
+    .compare-card {
+      border-radius: 20px;
+      padding: 40px;
+      position: relative;
+    }
+
+    .compare-card.left {
+      background: rgba(124, 58, 237, 0.08);
+      border: 1px solid rgba(124, 58, 237, 0.25);
+    }
+
+    .compare-card.right {
+      background: rgba(249, 115, 22, 0.08);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+    }
+
+    .compare-logo {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .compare-card.left .compare-logo { color: var(--purple-light); }
+    .compare-card.right .compare-logo { color: var(--orange); }
+
+    .compare-row {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 18px;
+      align-items: flex-start;
+    }
+
+    .compare-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .compare-card.left .compare-icon { background: rgba(124, 58, 237, 0.3); color: var(--purple-light); }
+    .compare-card.right .compare-icon { background: rgba(249, 115, 22, 0.3); color: var(--orange); }
+
+    .compare-label { font-size: 12px; color: var(--gray); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+    .compare-value { font-size: 15px; color: var(--white); line-height: 1.5; }
+
+    /* ── ARCHETYPES ── */
+    .archetypes-section {
+      background: var(--black);
+    }
+
+    .archetypes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 60px;
+    }
+
+    @media (max-width: 1000px) { .archetypes-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .archetypes-grid { grid-template-columns: 1fr; } }
+
+    .archetype-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      padding: 28px 24px;
+      transition: all 0.3s;
+      cursor: default;
+    }
+
+    .archetype-card:hover {
+      background: rgba(124, 58, 237, 0.1);
+      border-color: rgba(124, 58, 237, 0.35);
+      transform: translateY(-4px);
+    }
+
+    .archetype-ep {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+
+    .archetype-name {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .archetype-quote {
+      font-size: 13px;
+      color: var(--purple-light);
+      font-style: italic;
+      line-height: 1.5;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .archetype-quote::before { content: '"'; }
+    .archetype-quote::after { content: '"'; }
+
+    /* ── STRUCTURE ── */
+    .structure-section {
+      background: linear-gradient(180deg, var(--black) 0%, #0a0118 50%, var(--black) 100%);
+    }
+
+    .timeline {
+      margin-top: 60px;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 48px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--purple-accent), var(--orange), transparent);
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 36px;
+      margin-bottom: 48px;
+      position: relative;
+    }
+
+    .timeline-marker {
+      width: 96px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timeline-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--purple-accent);
+      border: 3px solid var(--black);
+      box-shadow: 0 0 0 2px var(--purple-accent);
+      flex-shrink: 0;
+    }
+
+    .timeline-time {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--orange);
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    .timeline-content {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      padding: 28px;
+      flex: 1;
+    }
+
+    .timeline-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .timeline-desc {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    .timeline-desc strong { color: var(--white); }
+
+    /* ── EPISODES ── */
+    .episode-format {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-top: 48px;
+    }
+
+    .episode-header {
+      background: rgba(124, 58, 237, 0.15);
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .ep-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .ep-dot.red { background: #ef4444; }
+    .ep-dot.yellow { background: #eab308; }
+    .ep-dot.green { background: #22c55e; }
+
+    .ep-filename {
+      font-size: 13px;
+      color: var(--gray);
+      margin-left: 8px;
+    }
+
+    .episode-body { padding: 32px; }
+
+    .ep-segment {
+      display: flex;
+      gap: 24px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .ep-segment:last-child { border-bottom: none; }
+
+    .ep-time {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--orange);
+      min-width: 80px;
+      font-family: monospace;
+    }
+
+    .ep-action {
+      font-size: 14px;
+      color: var(--white);
+      line-height: 1.6;
+    }
+
+    .ep-action .tag {
+      display: inline-block;
+      background: rgba(124, 58, 237, 0.2);
+      color: var(--purple-light);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: 8px;
+      font-weight: 600;
+    }
+
+    /* ── PRODUCTION ── */
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    @media (max-width: 768px) { .prod-grid { grid-template-columns: 1fr; } }
+
+    .prod-card {
+      border-radius: 16px;
+      padding: 36px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .prod-card.mvp {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .prod-card.mid {
+      background: rgba(124, 58, 237, 0.08);
+      border: 1px solid rgba(124, 58, 237, 0.3);
+    }
+
+    .prod-card.pro {
+      background: rgba(249, 115, 22, 0.08);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+    }
+
+    .prod-phase {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .prod-card.mvp .prod-phase { color: var(--gray); }
+    .prod-card.mid .prod-phase { color: var(--purple-light); }
+    .prod-card.pro .prod-phase { color: var(--orange); }
+
+    .prod-eps {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .prod-list {
+      list-style: none;
+    }
+
+    .prod-list li {
+      font-size: 14px;
+      color: var(--gray);
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .prod-list li:last-child { border-bottom: none; }
+
+    .prod-list li::before {
+      content: '→';
+      color: var(--orange);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ── MONETIZACION ── */
+    .mono-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    @media (max-width: 640px) { .mono-grid { grid-template-columns: 1fr; } }
+
+    .mono-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      padding: 32px;
+      transition: all 0.3s;
+    }
+
+    .mono-card:hover {
+      border-color: rgba(249, 115, 22, 0.3);
+    }
+
+    .mono-icon {
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+
+    .mono-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .mono-desc {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    .mono-desc strong { color: var(--orange); }
+
+    /* ── CLOSING ── */
+    .closing {
+      background: radial-gradient(ellipse 80% 80% at 50% 100%, #2d1060 0%, #080808 70%);
+      text-align: center;
+      padding: 120px 24px;
+    }
+
+    .closing-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 7vw, 80px);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .closing-sub {
+      font-size: 18px;
+      color: var(--gray);
+      max-width: 560px;
+      margin: 0 auto 48px;
+      line-height: 1.7;
+    }
+
+    .closing-name {
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-top: 60px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    /* ── QUOTE ── */
+    .quote-block {
+      background: rgba(124, 58, 237, 0.08);
+      border-left: 3px solid var(--purple-accent);
+      border-radius: 0 12px 12px 0;
+      padding: 32px 36px;
+      margin: 60px 0;
+    }
+
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 700;
+      line-height: 1.4;
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    .quote-source {
+      font-size: 13px;
+      color: var(--orange);
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    /* ── KEY INSIGHT ── */
+    .insight-box {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(124, 58, 237, 0.1));
+      border: 1px solid rgba(249, 115, 22, 0.25);
+      border-radius: 16px;
+      padding: 40px;
+      margin: 60px 0;
+    }
+
+    .insight-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 16px;
+    }
+
+    .insight-text {
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(8, 8, 8, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .nav-logo {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .nav-logo span { color: var(--orange); }
+
+    .nav-badge {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    /* ── HIGHLIGHT TAGS ── */
+    .hl {
+      display: inline-block;
+      background: rgba(249, 115, 22, 0.15);
+      color: var(--orange-light);
+      padding: 2px 10px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .hl-purple {
+      background: rgba(124, 58, 237, 0.15);
+      color: var(--purple-light);
+    }
+
+    /* ── SEPARATOR ── */
+    .sep {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin: 80px 0;
+    }
+
+    .sep-line { flex: 1; height: 1px; background: rgba(255,255,255,0.07); }
+    .sep-text { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gray); white-space: nowrap; }
+
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">LA <span>VISITA</span></div>
+  <div class="nav-badge">Propuesta de Serie · 2025</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Concepto de Serie Original</div>
+  <div class="hero-eyebrow">Rafa Osorio · Bienes Raíces · Uruguay</div>
+  <h1 class="hero-title">LA<br><span class="accent">VISITA</span></h1>
+  <p class="hero-subtitle">
+    Una serie semanal donde <strong>el trabajo se vuelve contenido</strong>,
+    los clientes se vuelven personajes, y un agente inmobiliario
+    se convierte en el protagonista que Uruguay necesita ver.
+  </p>
+  <a href="#inicio" class="hero-cta">▶ Ver la propuesta completa</a>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- INTRO -->
+<section id="inicio" style="padding-top: 120px;">
+  <div class="container">
+    <div class="sep">
+      <div class="sep-line"></div>
+      <div class="sep-text">El caso de estudio</div>
+      <div class="sep-line"></div>
+    </div>
+
+    <span class="section-label">Punto de partida</span>
+    <h2 class="section-title">Primero, hay que entender<br>qué hizo <em>Brooklyn Coffee Shop</em>.</h2>
+    <p class="section-lead">
+      Antes de hablar de La Visita, hay que entender por qué una cuenta de Instagram de una
+      <strong>cafetería ficticia en Brooklyn</strong> creció a 403.000 seguidores con solo 95 publicaciones
+      — y ganó un Webby Award en el camino.
+    </p>
+  </div>
+</section>
+
+<!-- BK SECTION -->
+<section class="bk-section">
+  <div class="container">
+    <div class="bk-grid">
+      <div>
+        <span class="section-label">@bkcoffeeshop en números</span>
+        <div class="bk-stat-card">
+          <div class="bk-number">403K</div>
+          <div class="bk-number-label">seguidores con 95 publicaciones</div>
+          <div class="bk-stats-row">
+            <div class="bk-mini-stat">
+              <div class="bk-mini-num">4.200</div>
+              <div class="bk-mini-label">seguidores promedio por post</div>
+            </div>
+            <div class="bk-mini-stat">
+              <div class="bk-mini-num">397K</div>
+              <div class="bk-mini-label">likes en su episodio más viral</div>
+            </div>
+            <div class="bk-mini-stat">
+              <div class="bk-mini-num">Ep. 78</div>
+              <div class="bk-mini-label">episodios numerados</div>
+            </div>
+            <div class="bk-mini-stat">
+              <div class="bk-mini-num">Semanal</div>
+              <div class="bk-mini-label">cadencia sin excepciones</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:28px; font-weight:700; margin-bottom:20px; line-height:1.3;">
+          No es una cuenta de un café.<br>
+          <span style="color:var(--purple-light);">Es una serie que usa un café como universo.</span>
+        </h3>
+        <p style="color:var(--gray); line-height:1.8; font-size:15px; margin-bottom:20px;">
+          Brooklyn Coffee Shop no postea menús, promociones ni "síganme para más contenido".
+          Publica episodios. Cada semana, un cliente diferente entra al local. El café
+          es solo el escenario. Lo que importa es lo que pasa adentro.
+        </p>
+        <p style="color:var(--gray); line-height:1.8; font-size:15px;">
+          Ganó el <strong style="color:var(--white);">Webby Award 30° edición — Video & Film (Comedia)</strong>.
+          Tiene brand deals con SAP y Wise. Y ningún episodio dura más de 90 segundos.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section>
+  <div class="container">
+    <span class="section-label">Lo que lo hizo funcionar</span>
+    <h2 class="section-title">Los 6 pilares del <em>formato</em></h2>
+    <p class="section-lead">
+      No es magia. Es una fórmula muy precisa que se puede entender, desmontar, y reconstruir en otro contexto.
+    </p>
+
+    <div class="pillars-grid">
+
+      <div class="pillar-card">
+        <div class="pillar-num">01</div>
+        <div class="pillar-title">Setting fijo, visitante variable</div>
+        <div class="pillar-text">
+          El café no cambia. Lo que cambia es <strong>quién entra</strong>.
+          Esto elimina la fricción de producción y crea una expectativa
+          semanal clara: mismo lugar, sorpresa nueva.
+        </div>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-num">02</div>
+        <div class="pillar-title">El cliente como arquetipo</div>
+        <div class="pillar-text">
+          Cada cliente no es un personaje inventado. Es un <strong>tipo de persona real</strong>
+          que todos reconocen. El espectador no ríe del personaje —
+          se ríe de sí mismo o de alguien que conoce.
+        </div>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-num">03</div>
+        <div class="pillar-title">El objeto que define al personaje</div>
+        <div class="pillar-text">
+          Cada cliente entra cargando un libro que funciona como código:
+          revela quién es antes de hablar.
+          <strong>Una sola imagen cuenta toda la historia del personaje.</strong>
+        </div>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-num">04</div>
+        <div class="pillar-title">Protagonistas fijos y entrañables</div>
+        <div class="pillar-text">
+          Thyme y Cale son el ancla emocional. El espectador
+          los sigue a ellos, no a los episodios sueltos.
+          <strong>La fidelidad se construye sobre personas, no sobre temas.</strong>
+        </div>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-num">05</div>
+        <div class="pillar-title">Cuarta pared como herramienta</div>
+        <div class="pillar-text">
+          Cuando ganan un premio, el comunicado está <strong>firmado por los personajes</strong>,
+          no por el equipo. La ficción no se rompe nunca.
+          La realidad se convierte en material narrativo.
+        </div>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-num">06</div>
+        <div class="pillar-title">Brand deals como episodios</div>
+        <div class="pillar-text">
+          Las marcas no interrumpen la serie — <strong>son personajes</strong>.
+          El ep. 57 es "El Asesor Financiero" (Wise).
+          El ep. 73 es "El Profesor de Marketing" (SAP).
+          La publicidad desaparece dentro del formato.
+        </div>
+      </div>
+
+    </div>
+
+    <div class="quote-block">
+      <div class="quote-text">
+        Brooklyn Coffee Shop no habla de hacer café. Muestra lo que pasa cuando alguien viene a pedir café.
+        El producto desaparece. La humanidad queda.
+      </div>
+      <div class="quote-source">— El insight que cambia todo</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- LA VISITA -->
+<section class="formula-section">
+  <div class="container">
+    <div class="sep">
+      <div class="sep-line"></div>
+      <div class="sep-text">La propuesta</div>
+      <div class="sep-line"></div>
+    </div>
+
+    <span class="section-label">El concepto</span>
+    <h2 class="section-title">Ahora.<br><span class="orange">La Visita.</span></h2>
+    <p class="section-lead">
+      La misma lógica, trasladada al mercado inmobiliario uruguayo.
+      Con sus arquetipos, su humor propio, y con Rafa como protagonista.
+    </p>
+
+    <div class="insight-box">
+      <div class="insight-label">La premisa</div>
+      <div class="insight-text">
+        Rafa es agente inmobiliario en Uruguay. Tiene propiedades para mostrar.
+        Cada semana llega un cliente diferente. El cliente siempre es un arquetipo
+        reconocible del mercado inmobiliario uruguayo. La propiedad es el set.
+        El cliente es el show.
+      </div>
+    </div>
+
+    <div class="formula-block">
+      <div class="formula-line">
+        <span class="formula-key">Nombre</span>
+        <span class="formula-val"><em>La Visita</em> — funciona en dos niveles: la visita a la propiedad y la visita inesperada que siempre sorprende</span>
+      </div>
+      <div class="formula-line">
+        <span class="formula-key">Protagonista</span>
+        <span class="formula-val">Rafa Osorio — como él mismo, versión ligeramente más estoica de sí mismo</span>
+      </div>
+      <div class="formula-line">
+        <span class="formula-key">Setting</span>
+        <span class="formula-val">Una propiedad en cartera — cada semana una diferente, pero la lógica siempre igual: Rafa abre la puerta, el cliente entra, algo pasa</span>
+      </div>
+      <div class="formula-line">
+        <span class="formula-key">Visitante</span>
+        <span class="formula-val">Un arquetipo nuevo cada episodio — reconocible para cualquier uruguayo que haya comprado, vendido o soñado con hacerlo</span>
+      </div>
+      <div class="formula-line">
+        <span class="formula-key">Cadencia</span>
+        <span class="formula-val">Semanal. Sin excepción. El miércoles o el jueves, siempre.</span>
+      </div>
+      <div class="formula-line">
+        <span class="formula-key">Duración</span>
+        <span class="formula-val">60 a 90 segundos. No más. La restricción es la herramienta.</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EL OBJETO -->
+<section>
+  <div class="container">
+    <span class="section-label">El equivalente al libro</span>
+    <h2 class="section-title">La primera frase<br>lo dice <em>todo</em>.</h2>
+    <p class="section-lead">
+      En Brooklyn Coffee Shop, el <strong>libro que carga el cliente</strong> es el código que define su identidad al instante.
+      En La Visita, el equivalente es la primera frase que dice el cliente cuando ve la propiedad.
+    </p>
+    <p class="section-lead" style="margin-top:16px;">
+      Una línea. Subtítulo quemado. Y el espectador ya sabe exactamente con quién está tratando.
+    </p>
+
+    <div style="display:grid; grid-template-columns: repeat(2,1fr); gap:16px; margin-top:48px;">
+
+      <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.07); border-radius:12px; padding:24px;">
+        <div style="font-size:11px; color:var(--orange); font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:12px;">El Soñador</div>
+        <div style="font-size:18px; font-weight:700; font-style:italic; color:var(--purple-light); line-height:1.4;">"¿Y no tiene algo parecido... pero en Pocitos?"</div>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.07); border-radius:12px; padding:24px;">
+        <div style="font-size:11px; color:var(--orange); font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:12px;">La Suegra</div>
+        <div style="font-size:18px; font-weight:700; font-style:italic; color:var(--purple-light); line-height:1.4;">"Esto lo tenés que ver vos, no yo."</div>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.07); border-radius:12px; padding:24px;">
+        <div style="font-size:11px; color:var(--orange); font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:12px;">El Eterno Buscador</div>
+        <div style="font-size:18px; font-weight:700; font-style:italic; color:var(--purple-light); line-height:1.4;">"Llevamos 3 años buscando, pero no estamos apurados."</div>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.07); border-radius:12px; padding:24px;">
+        <div style="font-size:11px; color:var(--orange); font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:12px;">El del WhatsApp</div>
+        <div style="font-size:18px; font-weight:700; font-style:italic; color:var(--purple-light); line-height:1.4;">"Te mandé un audio anoche, ¿lo viste?"</div>
+      </div>
+
+    </div>
+
+    <p style="color:var(--gray); font-size:14px; margin-top:24px; text-align:center; font-style:italic;">
+      Cada una de esas frases tiene 10 años de historia real detrás. El espectador las completa antes de que termine el episodio.
+    </p>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ARCHETYPES -->
+<section class="archetypes-section">
+  <div class="container">
+    <span class="section-label">Temporada 1</span>
+    <h2 class="section-title">Los 12 arquetipos<br>del <span class="orange">mercado uruguayo</span></h2>
+    <p class="section-lead">
+      Cada uno existe. Cada uno es reconocible. Cada uno va a hacer que alguien etiquete a otra persona en los comentarios.
+    </p>
+
+    <div class="archetypes-grid">
+
+      <div class="archetype-card">
+        <div class="archetype-ep">Episodio 01</div>
+        <div class="archetype-name">El Soñador</div>
+        <div class="archetype-quote">Quiere Pocitos por el precio de Sayago. Y lo quiere con terraza.</div>
+      </div>
+
+      <div class="archetype-card">
+        <div class="archetype-ep">Episodio 02</div>
+        <div class="archetype-name">La Suegra</div>
+        <div class="archetype-quote">Viene a decidir. No compra. Pero opina todo.</div>
+      </div>
+
+      <div class="archetype-card">
+        <div class="archetype-ep">Episodio 03</div>
+        <div class="archetype-name">El Inversor</div>
+        <div class="archetype-quote">Sabe todo de rentabilidad. Lleva 4 años "analizando".</div>
+      </div>
+
+      <div class="archetype-card">
+        <div class="archetype-ep">Episodio 04</div>
+        <div class="archetype-name">El Eterno Buscador</div>
+        <div class="archetype-quote">3 años viendo propiedades. Sin apuro, dice.</div>
+      </div>
+
+      <div class="archetype-card">
+        <div class="archetype-ep">Episodio 05</div>
+        <div class="archetype-name">El Que No Decide Solo</div>
+        <div class="archetype-quote">Le encanta. Hay que consultarlo con 7 personas primero.</div>
+      </div>
+
+      <div class="archetype-card">
+        <div class="archetype-ep">Episodio 06</div>
+        <div class="archetype-name">El Turista</div>
+        <div class="archetype-quote">Solo están mirando. Llevan 6 visitas mirando.</div>
+      </div>
+
+      <div class="archetype-card">
+        <div class="archetype-ep">Episodio 07</div>
+        <div class="archetype-name">El Arrepentido</div>
+        <div class="archetype-quote">Hace una oferta y al día siguiente encuentra 40 defectos.</div>
+      </div>
+
+      <div class="archetype-card">
+        <div class="archetype-ep">Episodio 08</div>
+        <div class="archetype-name">El del WhatsApp</div>
+        <div class="archetype-quote">Audios de 4 minutos con preguntas que están en el anuncio.</div>
+      </div>
+
+      <div class="archetype-card">
+        <div class="archetype-ep">Episodio 09</div>
+        <div class="archetype-name">El Negociador</div>
+        <div class="archetype-quote">Quiere que le incluyan los muebles, el auto y la maceta.</div>
+      </div>
+
+      <div class="archetype-card">
+        <div class="archetype-ep">Episodio 10</div>
+        <div class="archetype-name">El Vendedor Optimista</div>
+        <div class="archetype-quote">Su propiedad "vale mucho más". Siempre.</div>
+      </div>
+
+      <div class="archetype-card">
+        <div class="archetype-ep">Episodio 11</div>
+        <div class="archetype-name">La Pareja Imposible</div>
+        <div class="archetype-quote">Él quiere uno. Ella quiere lo opuesto. Los dos tienen razón.</div>
+      </div>
+
+      <div class="archetype-card">
+        <div class="archetype-ep">Episodio 12</div>
+        <div class="archetype-name">El de las Señas</div>
+        <div class="archetype-quote">"Te doy señas hoy mismo." Lleva 6 meses diciéndolo.</div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ESTRUCTURA DEL EPISODIO -->
+<section class="structure-section">
+  <div class="container">
+    <span class="section-label">Cómo se filma</span>
+    <h2 class="section-title">La estructura<br>de cada <em>episodio</em></h2>
+    <p class="section-lead">
+      60 a 90 segundos. Siempre el mismo esqueleto. La predictibilidad del formato
+      es lo que libera la creatividad del contenido.
+    </p>
+
+    <div class="episode-format">
+      <div class="episode-header">
+        <div class="ep-dot red"></div>
+        <div class="ep-dot yellow"></div>
+        <div class="ep-dot green"></div>
+        <div class="ep-filename">episodio_01_el_sonador.mp4</div>
+      </div>
+      <div class="episode-body">
+
+        <div class="ep-segment">
+          <div class="ep-time">0:00 – 0:05</div>
+          <div class="ep-action">
+            Rafa llega a la propiedad. La cámara lo espera. Subtítulo quemado aparece:
+            <span class="tag">Episodio 01 · El Soñador</span>
+          </div>
+        </div>
+
+        <div class="ep-segment">
+          <div class="ep-time">0:05 – 0:15</div>
+          <div class="ep-action">
+            Llega el cliente. Primera impresión visual: lo que viste, cómo llega, su energía.
+            <span class="tag">Sin diálogo aún</span>
+          </div>
+        </div>
+
+        <div class="ep-segment">
+          <div class="ep-time">0:15 – 0:20</div>
+          <div class="ep-action">
+            Primera frase del cliente. La que lo define todo. Subtítulo quemado en pantalla.
+            <span class="tag">El momento clave</span>
+          </div>
+        </div>
+
+        <div class="ep-segment">
+          <div class="ep-time">0:20 – 0:55</div>
+          <div class="ep-action">
+            La interacción. El cliente dice algo imposible. Rafa escucha, reacciona, intenta.
+            El cliente insiste. Nunca se pelean. La tensión es suave, mundana, real.
+            <span class="tag">El corazón del episodio</span>
+          </div>
+        </div>
+
+        <div class="ep-segment">
+          <div class="ep-time">0:55 – 1:20</div>
+          <div class="ep-action">
+            El remate. Una frase final que cierra el loop. Corte seco —
+            o una mirada de Rafa directo a cámara.
+            <span class="tag">El chiste</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div style="margin-top:48px; padding:32px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.07); border-radius:16px;">
+      <div style="font-size:12px; color:var(--orange); font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:16px;">Caption de cada episodio</div>
+      <div style="font-family:monospace; font-size:14px; color:var(--gray); line-height:2;">
+        <span style="color:var(--white); font-weight:700;">La Visita · Episodio [N] · El [Arquetipo]</span><br>
+        <br>
+        ¿Cuánto te identificás con este cliente? 👇<br>
+        <br>
+        ——————————————————<br>
+        📍 Propiedad en [barrio] · [precio] · Link en bio<br>
+        ——————————————————<br>
+        <span style="color:var(--purple-light);">Gracias a: [actor del cliente] · [persona que filmó]</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LO QUE HACE URUGUAYO -->
+<section>
+  <div class="container-narrow">
+    <span class="section-label">El toque local</span>
+    <h2 class="section-title">Los detalles que hacen que<br>un uruguayo diga <em>"eso es exactamente así"</em></h2>
+    <p class="section-lead" style="margin-bottom:40px;">
+      Brooklyn Coffee Shop funciona porque captura algo hiperlocal de Brooklyn que termina siendo universal.
+      La Visita necesita el mismo rigor con Uruguay.
+    </p>
+
+    <div style="display:grid; gap:16px;">
+
+      <div style="display:flex; gap:20px; align-items:flex-start; padding:24px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:12px;">
+        <div style="font-size:24px; flex-shrink:0;">🏠</div>
+        <div>
+          <div style="font-weight:700; margin-bottom:6px;">Todo en dólares, siempre</div>
+          <div style="color:var(--gray); font-size:14px; line-height:1.6;">El cliente que pregunta "¿y en pesos?" con cara de que eso cambia algo. La unidad monetaria como ritual cultural.</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:20px; align-items:flex-start; padding:24px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:12px;">
+        <div style="font-size:24px; flex-shrink:0;">🗺️</div>
+        <div>
+          <div style="font-weight:700; margin-bottom:6px;">El barrio como identidad</div>
+          <div style="color:var(--gray); font-size:14px; line-height:1.6;">"Yo soy de Malvín, no me mandes nada al sur de Av. Italia." El barrio no es una ubicación — es una declaración de quién sos.</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:20px; align-items:flex-start; padding:24px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:12px;">
+        <div style="font-size:24px; flex-shrink:0;">🔥</div>
+        <div>
+          <div style="font-weight:700; margin-bottom:6px;">El parrillero como requisito existencial</div>
+          <div style="color:var(--gray); font-size:14px; line-height:1.6;">No importa si es un apartamento de 45m2. "¿Y el parrillero?" siempre aparece. Siempre.</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:20px; align-items:flex-start; padding:24px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:12px;">
+        <div style="font-size:24px; flex-shrink:0;">💸</div>
+        <div>
+          <div style="font-weight:700; margin-bottom:6px;">Los gastos comunes como drama</div>
+          <div style="color:var(--gray); font-size:14px; line-height:1.6;">El monto de los gastos comunes puede matar una operación que parecía cerrada. Es una conversación que Rafa tiene cada semana.</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:20px; align-items:flex-start; padding:24px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:12px;">
+        <div style="font-size:24px; flex-shrink:0;">🏗️</div>
+        <div>
+          <div style="font-weight:700; margin-bottom:6px;">El edificio de los 60 como "encanto" o "ruina"</div>
+          <div style="color:var(--gray); font-size:14px; line-height:1.6;">Depende completamente de quien mire. El mismo edificio, dos clientes, dos realidades paralelas.</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:20px; align-items:flex-start; padding:24px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:12px;">
+        <div style="font-size:24px; flex-shrink:0;">📋</div>
+        <div>
+          <div style="font-weight:700; margin-bottom:6px;">La escritura que "lleva tiempo"</div>
+          <div style="color:var(--gray); font-size:14px; line-height:1.6;">El proceso notarial uruguayo como personaje secundario de fondo que aparece en el momento menos oportuno.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="insight-box" style="margin-top:48px;">
+      <div class="insight-label">El objetivo</div>
+      <div class="insight-text">
+        Que alguien mande el episodio del Soñador a su pareja con el caption:
+        <span style="color:var(--orange);">"este sos vos."</span>
+        Ese es el momento en que el contenido se volvió viral.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRODUCCION -->
+<section>
+  <div class="container">
+    <span class="section-label">Cómo arrancar</span>
+    <h2 class="section-title">La escalera de<br><em>producción</em></h2>
+    <p class="section-lead">
+      Brooklyn Coffee Shop llegó a director, DP, sound mix y vestuario después de 70 episodios.
+      Empezaron mucho más simple. <strong>El formato tolera el crecimiento.</strong>
+    </p>
+
+    <div class="prod-grid">
+
+      <div class="prod-card mvp">
+        <div class="prod-phase">Fase 1 · MVP</div>
+        <div class="prod-eps">Eps. 1 – 12</div>
+        <ul class="prod-list">
+          <li>Rafa + un amigo que actúa de cliente</li>
+          <li>Teléfono en trípode o alguien que graba</li>
+          <li>Luz natural de mañana, de frente</li>
+          <li>Lavalier de $30 USD para el audio</li>
+          <li>Subtítulos en CapCut (2 minutos)</li>
+          <li>Una propiedad real de cartera por episodio</li>
+        </ul>
+      </div>
+
+      <div class="prod-card mid">
+        <div class="prod-phase">Fase 2 · Crecimiento</div>
+        <div class="prod-eps">Eps. 13 – 36</div>
+        <ul class="prod-list">
+          <li>Segundo personaje fijo (colega, asistente)</li>
+          <li>Cámara dedicada, no teléfono</li>
+          <li>Audio con boom o lavalier doble</li>
+          <li>Locaciones variadas según el arquetipo</li>
+          <li>Primeros guests locales (arquitectos, escribanos)</li>
+          <li>Créditos de producción en cada caption</li>
+        </ul>
+      </div>
+
+      <div class="prod-card pro">
+        <div class="prod-phase">Fase 3 · Serie</div>
+        <div class="prod-eps">Eps. 37+</div>
+        <ul class="prod-list">
+          <li>Director / camarógrafo fijo por temporada</li>
+          <li>Guests con nombre (influencers, figuras locales)</li>
+          <li>Brand deals integrados como episodios</li>
+          <li>Propiedades como sets "patrocinados"</li>
+          <li>Spin-offs: "La Visita de obra", "La Visita a la costa"</li>
+          <li>Temporadas con arcos narrativos propios</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div style="margin-top:40px; padding:32px; background:rgba(249,115,22,0.06); border:1px solid rgba(249,115,22,0.2); border-radius:16px;">
+      <div style="font-size:12px; color:var(--orange); font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:16px;">Lo único no negociable desde el día 1</div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px;">
+        <div style="text-align:center;">
+          <div style="font-size:28px; margin-bottom:8px;">☀️</div>
+          <div style="font-weight:700; margin-bottom:4px;">Buena luz</div>
+          <div style="font-size:13px; color:var(--gray);">Grabar de mañana, luz natural de frente. Sin esto, nada funciona.</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:28px; margin-bottom:8px;">🎙️</div>
+          <div style="font-weight:700; margin-bottom:4px;">Audio limpio</div>
+          <div style="font-size:13px; color:var(--gray);">Un lavalier básico resuelve esto. El audio malo mata el contenido.</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:28px; margin-bottom:8px;">📝</div>
+          <div style="font-weight:700; margin-bottom:4px;">Subtítulos siempre</div>
+          <div style="font-size:13px; color:var(--gray);">80% de Instagram se ve sin sonido. Sin subtítulos, perdés la mitad.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MONETIZACION -->
+<section style="background:linear-gradient(180deg, var(--black) 0%, #0a0118 50%, var(--black) 100%);">
+  <div class="container">
+    <span class="section-label">El modelo de negocio</span>
+    <h2 class="section-title">Cómo La Visita<br>genera <em>ingresos</em></h2>
+    <p class="section-lead">
+      La serie no es solo contenido. Es un activo que se monetiza de varias formas,
+      y que todas refuerzan el negocio de bienes raíces.
+    </p>
+
+    <div class="mono-grid">
+
+      <div class="mono-card">
+        <div class="mono-icon">🏠</div>
+        <div class="mono-title">Pipeline de clientes calificados</div>
+        <div class="mono-desc">
+          Los compradores y vendedores que ven la serie llegan <strong>pre-calificados emocionalmente</strong>.
+          Ya conocen a Rafa. Ya confían. La conversación de ventas empieza desde otro lugar.
+        </div>
+      </div>
+
+      <div class="mono-card">
+        <div class="mono-icon">🤝</div>
+        <div class="mono-title">Brand deals integrados como episodios</div>
+        <div class="mono-desc">
+          Igual que SAP y Wise en Brooklyn Coffee Shop. <strong>Banco, tasadora, estudio jurídico, constructora</strong>
+          — cada uno puede ser un episodio donde "el personaje" viene a la visita.
+        </div>
+      </div>
+
+      <div class="mono-card">
+        <div class="mono-icon">📍</div>
+        <div class="mono-title">Propiedades como sets patrocinados</div>
+        <div class="mono-desc">
+          Los dueños que quieren vender pueden <strong>pagar para que su propiedad sea el set</strong> de un episodio.
+          Exposición narrativa vale mucho más que una foto de frente.
+        </div>
+      </div>
+
+      <div class="mono-card">
+        <div class="mono-icon">🌐</div>
+        <div class="mono-title">Diferenciación de mercado</div>
+        <div class="mono-desc">
+          <strong>Ningún agente inmobiliario en Uruguay está haciendo esto.</strong>
+          El primero que lo haga se convierte en el referente del sector por años.
+          No hay segundo lugar en este juego.
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMPARE RAFA vs BK -->
+<section>
+  <div class="container">
+    <span class="section-label">La traducción</span>
+    <h2 class="section-title">BK Coffee Shop<br><em>→</em> La Visita</h2>
+    <p class="section-lead">Elemento por elemento. La misma lógica, otro universo.</p>
+
+    <div class="compare-grid">
+
+      <div class="compare-card left">
+        <div class="compare-logo">Brooklyn Coffee Shop</div>
+
+        <div class="compare-row">
+          <div class="compare-icon">▸</div>
+          <div>
+            <div class="compare-label">Setting</div>
+            <div class="compare-value">Una cafetería artesanal en Brooklyn</div>
+          </div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-icon">▸</div>
+          <div>
+            <div class="compare-label">Protagonistas</div>
+            <div class="compare-value">Thyme y Cale — los baristas/dueños</div>
+          </div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-icon">▸</div>
+          <div>
+            <div class="compare-label">Objeto que define al personaje</div>
+            <div class="compare-value">El libro que carga el cliente al entrar</div>
+          </div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-icon">▸</div>
+          <div>
+            <div class="compare-label">Código de identidad</div>
+            <div class="compare-value">La orden de café específica</div>
+          </div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-icon">▸</div>
+          <div>
+            <div class="compare-label">Universo cultural</div>
+            <div class="compare-value">Brooklyn intelectual progresista</div>
+          </div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-icon">▸</div>
+          <div>
+            <div class="compare-label">Episodio patrocinado</div>
+            <div class="compare-value">"El Asesor Financiero visita el café" (Wise)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="compare-card right">
+        <div class="compare-logo">La Visita · Uruguay</div>
+
+        <div class="compare-row">
+          <div class="compare-icon">▸</div>
+          <div>
+            <div class="compare-label">Setting</div>
+            <div class="compare-value">Una propiedad en venta en Uruguay</div>
+          </div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-icon">▸</div>
+          <div>
+            <div class="compare-label">Protagonistas</div>
+            <div class="compare-value">Rafa — el agente que lo aguanta todo</div>
+          </div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-icon">▸</div>
+          <div>
+            <div class="compare-label">Objeto que define al personaje</div>
+            <div class="compare-value">La primera frase que dice al ver la propiedad</div>
+          </div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-icon">▸</div>
+          <div>
+            <div class="compare-label">Código de identidad</div>
+            <div class="compare-value">El barrio que pide, el precio que ofrece</div>
+          </div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-icon">▸</div>
+          <div>
+            <div class="compare-label">Universo cultural</div>
+            <div class="compare-value">El mercado inmobiliario uruguayo</div>
+          </div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-icon">▸</div>
+          <div>
+            <div class="compare-label">Episodio patrocinado</div>
+            <div class="compare-value">"El Escribano visita la propiedad" (estudio jurídico)</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section>
+  <div class="container-narrow">
+    <span class="section-label">Hoja de ruta</span>
+    <h2 class="section-title">De la primera visita<br>al <em>referente del sector</em></h2>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-marker">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">Semana 1</div>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-title">Episodio 1 — El Soñador</div>
+          <div class="timeline-desc">
+            Rafa + un amigo. Teléfono. Una propiedad real. El primer episodio no tiene que ser perfecto —
+            <strong>tiene que existir</strong>. La consistencia gana sobre la perfección.
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker">
+          <div class="timeline-dot" style="background:var(--purple-light);box-shadow:0 0 0 2px var(--purple-light);"></div>
+          <div class="timeline-time">Mes 1–3</div>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-title">Construir el universo</div>
+          <div class="timeline-desc">
+            12 arquetipos, 12 episodios. El algoritmo empieza a entender la cuenta.
+            Los primeros fans empiezan a etiquetarse entre sí en los comentarios.
+            <strong>El boca a boca arranca aquí.</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker">
+          <div class="timeline-dot" style="background:var(--orange);box-shadow:0 0 0 2px var(--orange);"></div>
+          <div class="timeline-time">Mes 4–6</div>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-title">El episodio viral</div>
+          <div class="timeline-desc">
+            Si la fórmula funciona, uno de los primeros 24 episodios va a romper.
+            Brooklyn Coffee Shop tuvo 397K likes en el Episodio 74 — pero ya tenían
+            <strong>la audiencia construida para que eso pasara</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker">
+          <div class="timeline-dot" style="background:var(--orange-light);box-shadow:0 0 0 2px var(--orange-light);"></div>
+          <div class="timeline-time">Mes 6–12</div>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-title">Monetización y guests</div>
+          <div class="timeline-desc">
+            Primeros brand deals con empresas del sector. Guests locales con audiencia propia.
+            Cada guest trae su comunidad al perfil de Rafa.
+            <strong>El efecto compuesto empieza a funcionar.</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker">
+          <div class="timeline-dot" style="background:linear-gradient(135deg,var(--purple-accent),var(--orange));box-shadow:0 0 0 2px var(--orange);"></div>
+          <div class="timeline-time">Año 2+</div>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-title">El referente del sector en Uruguay</div>
+          <div class="timeline-desc">
+            Ningún agente inmobiliario en Uruguay está haciendo esto hoy.
+            El primero en consolidar el formato se queda con el territorio.
+            <strong>No hay segundo lugar en este juego.</strong>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <div class="container-narrow">
+    <span class="section-label" style="display:block; margin-bottom:24px;">En definitiva</span>
+    <h2 class="closing-title">
+      Brooklyn Coffee Shop<br>no es un café.<br>
+      <span style="color:var(--orange);">La Visita no es un perfil<br>de bienes raíces.</span>
+    </h2>
+    <p class="closing-sub">
+      Es una serie. Los clientes son personajes. Las propiedades son el set.
+      Y Rafa es el protagonista que Uruguay todavía no sabe que necesita ver cada semana.
+    </p>
+
+    <div style="display:inline-flex; gap:16px; flex-wrap:wrap; justify-content:center;">
+      <div style="background:rgba(124,58,237,0.15); border:1px solid rgba(124,58,237,0.3); border-radius:8px; padding:16px 28px; font-weight:700; font-size:15px;">
+        12 episodios · Temporada 1
+      </div>
+      <div style="background:rgba(249,115,22,0.15); border:1px solid rgba(249,115,22,0.3); border-radius:8px; padding:16px 28px; font-weight:700; font-size:15px; color:var(--orange);">
+        1 episodio por semana
+      </div>
+      <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:16px 28px; font-weight:700; font-size:15px;">
+        60–90 segundos cada uno
+      </div>
+    </div>
+
+    <div class="closing-name">
+      Concepto desarrollado por Ramarketing para @rafaosorio_bienesraices
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
